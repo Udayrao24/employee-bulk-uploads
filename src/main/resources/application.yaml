@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: Employee-bulk-upload-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/employee_upload_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update   # use 'create' first time, then 'update'
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 50   # bulk insert optimization
+
+  servlet:
+      multipart:
+        max-file-size: 5MB
+        max-request-size: 5MB
+
+logging:
+    level:
+      root: INFO
+      com.uploadservice: DEBUG
+
+  # Custom async thread pool
+app:
+    async:
+      core-pool-size: 5
+      max-pool-size: 10
+      queue-capacity: 100
